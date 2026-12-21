@@ -23,7 +23,7 @@ header {
     width: 100%;
     padding: 0;
     height: fit-content;
-    background-image: url("../images/285779bbc5c769b076ed8c2a0a8d485a_1.jpg");
+    background-image: url("images/285779bbc5c769b076ed8c2a0a8d485a_1.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -48,8 +48,19 @@ nav {
 	z-index: 100;
 }
 
-nav i {
-	visibility: hidden;
+/* Mobile menu toggle buttons (hidden on desktop, shown in media query) */
+.nav-toggle {
+	display: none;
+	background: none;
+	border: none;
+	color: #fff;
+	font-size: 1.6rem;
+	cursor: pointer;
+	padding: .4rem .6rem;
+}
+.nav-toggle:focus-visible {
+	outline: 2px solid #F5B683;
+	outline-offset: 2px;
 }
 /* Logo image styles */
 nav img {
@@ -137,7 +148,8 @@ h1 {
     flex-wrap: wrap;
     gap: 1.5rem; 
 }
-.hbtn input {
+.hbtn a {
+	display: inline-block;
 	width: fit-content;
 	padding: .7rem 1.5rem;
 	border: 3px solid #F5B683;
@@ -147,15 +159,17 @@ h1 {
 	font-weight: 600;
 	background: #080808;
 	color: #fff;
-	transition: background .5s ease-out;
+	text-decoration: none;
+	transition: background .5s ease-out, color .5s ease-out;
 }
 
-.hbtn input[name="hireMe"]
+.hbtn a.hire
 {
 	background: rgba(245, 182, 131, .7);
 }
-.hbtn input:hover {
+.hbtn a:hover {
 	background: #F5B683;
+	color: #080808;
 }
 
 /* Social media icons styles */
@@ -236,12 +250,20 @@ h1 {
 }
 
 .tabs-titles .tab-links {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-right: 50px;
-    cursor: pointer;
-    position: relative;
-    padding: 8px 1.5rem;
+	background: none;
+	border: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: 1.5rem;
+	font-weight: bold;
+	margin-right: 50px;
+	cursor: pointer;
+	position: relative;
+	padding: 8px 1.5rem;
+}
+.tabs-titles .tab-links:focus-visible {
+	outline: 2px solid #F5B683;
+	outline-offset: 2px;
 }
 
 /* Underline animation on tab links */
@@ -269,9 +291,9 @@ h1 {
 }
 
 .tabs-contents ul li {
-    list-style-type: none;
-    margin: 1rem 0;
-    padding: rem;
+	list-style-type: none;
+	margin: 1rem 0;
+	padding: 0.5rem;
 }
 
 .tabs-contents ul li span {
@@ -292,6 +314,7 @@ h1 {
     header {
         background-size: contain;
         background-repeat: no-repeat;
+        background-attachment: scroll;
     }
 
     nav {
@@ -299,13 +322,19 @@ h1 {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        position: relative;
     }
-    nav i {
-    	visibility: visible;
+    /* Show the hamburger; the close button appears only while the menu is open */
+    #fa-ba {
+        display: block;
     }
-
-    .fa-ba {
+    body.menu-open #fa-xma {
+        display: block;
+        position: absolute;
+        top: .9rem;
+        right: 1rem;
+        z-index: 20;
+    }
+    body.menu-open #fa-ba {
         display: none;
     }
 
@@ -327,6 +356,10 @@ h1 {
         z-index: 10;
         text-align: center;
         transition: width 0.3s ease-in-out;
+    }
+
+    body.menu-open nav ul {
+        display: flex;
     }
     
     nav ul li a {
@@ -351,7 +384,7 @@ h1 {
 }
 
 /* My Services section styles */
-.myServices .myWork {
+.myServices, .myWork {
     padding: 2rem 1rem;
 }
 
@@ -460,6 +493,16 @@ h1 {
 	height: 100%;
 }
 
+/* Touch devices have no hover: keep project links permanently visible */
+@media (hover: none) {
+	.work .layer {
+		position: static;
+		height: auto;
+		padding: 1.5rem 1rem;
+		background: linear-gradient(rgba(0,0,0,.7), #F5B683);
+	}
+}
+
 .layer h3 {
 	font-weight: 700;
 }
@@ -489,6 +532,7 @@ h1 {
 	color: #fff;
 	border-radius: .7rem;
 	text-decoration: none;
+	cursor: pointer;
 	transition: background 0.5s ease-in-out;
 }
 .btn a{
@@ -512,6 +556,10 @@ h1 {
 .contact-left p i {
 	font-size: 2rem;
 	margin-right: .7rem;
+}
+.contact-left p a {
+	color: #F5B683;
+	text-decoration: underline;
 }
 .contact-right {
 	flex-basis: 60%;
